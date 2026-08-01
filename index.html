@@ -3,253 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>সদস্য নিবন্ধন ফর্ম</title>
+<title>সদস্য প্রোফাইল ও নিবন্ধন ফর্ম</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Noto Sans Bengali', Arial, sans-serif;
-    }
-
-    body {
-        background: #e5e7eb;
-        padding: 20px;
-        color: #111;
-        line-height: 1.5;
-    }
-
-    /* A4 Paper Simulation */
+    /* বেসিক রিসেট */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Bengali', Arial, sans-serif; }
+    body { background: #f3f4f6; padding: 20px; color: #1f2937; line-height: 1.6; }
+    
+    /* A4 পেপার সাইজ সিমুলেশন */
     .paper {
         width: 210mm;
         min-height: 297mm;
         background: #fff;
         margin: 0 auto;
-        padding: 15mm;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        padding: 15mm 20mm;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
     }
 
-    .print-btn {
-        display: flex;
-        justify-content: center;
-        margin-bottom: 20px;
+    /* প্রিন্ট বাটন */
+    .print-btn { text-align: center; margin-bottom: 20px; }
+    .print-btn button {
+        background: #0f766e; color: #fff; border: none; padding: 12px 30px;
+        border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 600;
     }
+    .print-btn button:hover { background: #115e59; }
 
-    button {
-        background: #0f766e;
-        color: #fff;
-        border: none;
-        padding: 12px 30px;
-        border-radius: 6px;
-        cursor: pointer;
-        font-size: 16px;
-        font-weight: 600;
-        transition: background 0.3s;
-    }
+    /* হেডার লেআউট */
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #0f766e; padding-bottom: 15px; margin-bottom: 20px; }
+    .logo { width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; }
+    .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .title { flex: 1; text-align: center; padding: 0 20px; }
+    .title h1 { font-size: 32px; color: #0f766e; font-weight: 700; margin-bottom: 4px; }
+    .title h2 { font-size: 18px; color: #4b5563; font-weight: 600; margin-bottom: 8px; }
+    .title p { font-size: 15px; color: #374151; }
+    .slogan { font-size: 18px; font-weight: 700; color: #b45309; margin-top: 8px; font-style: italic; }
+    .photo-box { width: 120px; height: 140px; border: 2px dashed #d1d5db; display: flex; justify-content: center; align-items: center; font-size: 14px; color: #6b7280; text-align: center; background: #f9fafb; border-radius: 4px; }
 
-    button:hover {
-        background: #115e59;
-    }
-
-    /* Header Layout (Flexbox, No Table) */
-    .header {
+    /* স্ট্যাটাস কার্ড (আধুনিক লুক) */
+    .status-card {
         display: flex;
         justify-content: space-between;
-        align-items: center;
-        border-bottom: 3px solid #0f766e;
-        padding-bottom: 15px;
-        margin-bottom: 20px;
+        background: #f0fdfa;
+        border: 1px solid #99f6e4;
+        border-radius: 8px;
+        padding: 15px 20px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .status-item { display: flex; flex-direction: column; }
+    .status-label { font-size: 13px; color: #0f766e; font-weight: 600; text-transform: uppercase; }
+    .status-value { font-size: 16px; color: #111827; font-weight: 700; margin-top: 2px; }
+    .status-badge { 
+        background: #059669; color: white; padding: 4px 14px; border-radius: 12px; 
+        font-size: 14px; font-weight: 700; display: inline-block; margin-top: 4px; text-align: center;
     }
 
-    .logo {
-        width: 110px;
-        height: 110px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .logo img {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
-    }
-
-    .title {
-        flex: 1;
-        text-align: center;
-        padding: 0 20px;
-    }
-
-    .title h1 {
-        font-size: 34px;
+    /* সেকশন টাইটেল */
+    .section-title {
+        font-size: 18px;
+        font-weight: 700;
         color: #0f766e;
-        margin-bottom: 5px;
-        font-weight: 700;
-    }
-
-    .title h2 {
-        font-size: 18px;
-        font-weight: 600;
-        color: #4b5563;
-        margin-bottom: 8px;
-        letter-spacing: 0.5px;
-    }
-
-    .title p {
-        font-size: 15px;
-        color: #333;
-        margin-bottom: 4px;
-    }
-
-    .slogan {
-        font-size: 18px;
-        font-weight: 700;
-        color: #b45309;
-        margin-top: 10px;
-        font-style: italic;
-    }
-
-    .photo-box {
-        width: 120px;
-        height: 140px;
-        border: 2px dashed #9ca3af;
+        border-bottom: 2px solid #0f766e;
+        padding-bottom: 6px;
+        margin: 30px 0 15px;
         display: flex;
-        justify-content: center;
         align-items: center;
+        gap: 8px;
+    }
+    .section-title::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #0f766e;
+        border-radius: 50%;
+    }
+
+    /* আধুনিক ডেটা গ্রিড (কোনো টেবিল বর্ডার নেই) */
+    .data-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 40px;
+    }
+    .data-grid.full-width {
+        grid-template-columns: 1fr;
+    }
+    .data-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .data-label {
         font-size: 14px;
         color: #6b7280;
+        font-weight: 600;
+    }
+    .data-value {
+        font-size: 16px;
+        color: #111827;
+        font-weight: 500;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #e5e7eb; /* শুধু একটি সূক্ষ্ম নিচের লাইন, কোনো বক্স নয় */
+    }
+
+    /* ডকুমেন্ট সেকশন */
+    .doc-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    .doc-item {
+        border: 1px dashed #d1d5db;
+        border-radius: 6px;
+        padding: 20px 15px;
         text-align: center;
         background: #f9fafb;
     }
-
-    /* Form Meta */
-    .form-meta {
-        margin: 25px 0 20px;
-        text-align: center;
-    }
-
-    .form-title {
-        font-size: 26px;
-        font-weight: 700;
-        color: #0f766e;
-        text-decoration: underline;
-        text-underline-offset: 8px;
-        margin-bottom: 15px;
-    }
-
-    .meta-row {
-        display: flex;
-        justify-content: space-between;
-        font-size: 17px;
-        font-weight: 600;
-        color: #111;
-        padding: 0 10px;
-    }
-
-    .meta-item span {
-        border-bottom: 1px solid #333;
-        display: inline-block;
-        width: 180px;
-        text-align: center;
-        margin-left: 5px;
-    }
-
-    /* Section Styling */
-    .section-title {
-        background: #0f766e;
-        color: #fff;
-        padding: 8px 15px;
-        margin: 25px 0 10px;
-        font-size: 18px;
-        font-weight: 700;
-        border-radius: 4px;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    /* CSS Grid Layout (Replacing Table) */
-    .form-grid {
-        display: grid;
-        grid-template-columns: 1.2fr 1.8fr 1.2fr 1.8fr;
-        border: 1px solid #4b5563;
-        border-radius: 4px;
-        overflow: hidden;
-    }
-
-    .form-cell {
-        border: 1px solid #4b5563;
-        padding: 10px 12px;
-        font-size: 16px;
-        display: flex;
-        align-items: center;
-        min-height: 45px;
-        color: #111;
-    }
-
-    .form-cell.label {
-        background: #f3f4f6;
-        font-weight: 700;
-        color: #1f2937;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    .form-cell.full {
-        grid-column: 2 / -1;
-    }
-
-    .form-cell.tall {
-        min-height: 70px;
-        align-items: flex-start;
-        padding-top: 12px;
-    }
-
-    .footer {
-        margin-top: 50px;
-        text-align: center;
-        color: #6b7280;
+    .doc-label {
         font-size: 14px;
-        border-top: 1px solid #d1d5db;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+    }
+    .doc-placeholder {
+        font-size: 13px;
+        color: #9ca3af;
+        font-style: italic;
+    }
+
+    /* ফুটার */
+    .footer {
+        margin-top: 40px;
+        text-align: center;
+        color: #9ca3af;
+        font-size: 13px;
+        border-top: 1px solid #e5e7eb;
         padding-top: 15px;
     }
 
-    /* Print Specific Styles for A4 */
+    /* প্রিন্ট স্টাইল (A4 এর জন্য অপ্টিমাইজড) */
     @media print {
-        @page {
-            size: A4;
-            margin: 10mm 15mm;
-        }
-        
-        body {
-            background: #fff;
-            padding: 0;
-            margin: 0;
-        }
-
-        .print-btn {
-            display: none !important;
-        }
-
-        .paper {
-            width: 100%;
-            min-height: auto;
-            box-shadow: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .section-title {
-            background: #e5e7eb !important;
-            color: #0f766e !important;
-            border: 1px solid #0f766e;
-        }
-
-        .form-cell.label {
-            background: #f9fafb !important;
-        }
+        @page { size: A4; margin: 10mm 15mm; }
+        body { background: #fff; padding: 0; }
+        .print-btn { display: none !important; }
+        .paper { width: 100%; min-height: auto; box-shadow: none; padding: 0; margin: 0; }
+        .status-card { background: #f0fdfa !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .section-title { color: #0f766e !important; border-color: #0f766e !important; }
+        .data-value { border-bottom: 1px solid #cbd5e1 !important; }
     }
 </style>
 
@@ -262,78 +164,173 @@
 
 <div class="paper">
 
-    <!-- Header Section (Flexbox, No Table) -->
+    <!-- হেডার -->
     <div class="header">
         <div class="logo">
             <img src="https://res.cloudinary.com/diwp8ug1r/image/upload/v1785393014/branding/o4r9o3gjgfkulrgm4bzu.png?v=1785394871157" alt="প্রতীত্ব ফাউন্ডেশন লোগো">
         </div>
-
         <div class="title">
             <h1>প্রতীত্ব ফাউন্ডেশন</h1>
             <h2>Pratitwa Foundation</h2>
             <p>ঠিকানা: মঙ্গলগড় সোন | যোগাযোগ: ০১৭১১-০০০০০০</p>
             <p class="slogan">"মানবতার সেবায় আলো সৃষ্টির জন্য"</p>
         </div>
-
         <div class="photo-box">
-            সদস্যের<br>সাম্প্রতিক ছবি<br>(৩০০x৩৫০ পিক্সেল)
+            সদস্যের<br>সাম্প্রতিক ছবি
         </div>
     </div>
 
-    <!-- Member Number and Date Section -->
-    <div class="form-meta">
-        <div class="form-title">সদস্য নিবন্ধন ফর্ম</div>
-        <div class="meta-row">
-            <div class="meta-item">সদস্য নম্বর: <span></span></div>
-            <div class="meta-item">তারিখ: <span></span></div>
+    <!-- স্ট্যাটাস সামারি কার্ড -->
+    <div class="status-card">
+        <div class="status-item">
+            <span class="status-label">সদস্য আইডি</span>
+            <span class="status-value">MBR-2026-0007</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">গ্রুপ কোড</span>
+            <span class="status-value">G-0006</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">যোগদানের তারিখ</span>
+            <span class="status-value">০১ আগস্ট ২০২৬</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">বর্তমান অবস্থা</span>
+            <span class="status-badge">সক্রিয়</span>
         </div>
     </div>
 
-    <!-- Section 1: Personal Information (CSS Grid, NO TABLE) -->
-    <div class="section-title">১. ব্যক্তিগত তথ্য</div>
-    
-    <div class="form-grid">
-        <!-- Row 1 -->
-        <div class="form-cell label">পূর্ণ নাম</div>
-        <div class="form-cell full"></div>
+    <!-- ১. ব্যক্তিগত তথ্য -->
+    <div class="section-title">ব্যক্তিগত তথ্য</div>
+    <div class="data-grid">
+        <div class="data-item">
+            <span class="data-label">পুরো নাম</span>
+            <span class="data-value">Test</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">পিতার নাম</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">মাতার নাম</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">জন্ম তারিখ</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">জাতীয় পরিচয়পত্র (NID)</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">পেশা</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">শিক্ষাগত যোগ্যতা</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">রক্তের গ্রুপ</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">বৈবাহিক অবস্থা</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">মোবাইল নম্বর</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">ইমেইল</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item" style="grid-column: 1 / -1;">
+            <span class="data-label">বর্তমান ঠিকানা</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item" style="grid-column: 1 / -1;">
+            <span class="data-label">স্থায়ী ঠিকানা</span>
+            <span class="data-value">-</span>
+        </div>
+    </div>
 
-        <!-- Row 2 -->
-        <div class="form-cell label">পিতার নাম</div>
-        <div class="form-cell"></div>
-        <div class="form-cell label">মাতার নাম</div>
-        <div class="form-cell"></div>
+    <!-- ২. জরুরি যোগাযোগ -->
+    <div class="section-title">জরুরি যোগাযোগ</div>
+    <div class="data-grid">
+        <div class="data-item">
+            <span class="data-label">নাম</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">সম্পর্ক</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">মোবাইল নম্বর</span>
+            <span class="data-value">-</span>
+        </div>
+    </div>
 
-        <!-- Row 3 -->
-        <div class="form-cell label">জন্ম তারিখ</div>
-        <div class="form-cell"></div>
-        <div class="form-cell label">রক্তের গ্রুপ</div>
-        <div class="form-cell"></div>
+    <!-- ৩. রেফারেন্স -->
+    <div class="section-title">রেফারেন্স</div>
+    <div class="data-grid">
+        <div class="data-item">
+            <span class="data-label">নাম</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">সম্পর্ক</span>
+            <span class="data-value">-</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">মোবাইল নম্বর</span>
+            <span class="data-value">-</span>
+        </div>
+    </div>
 
-        <!-- Row 4 -->
-        <div class="form-cell label">জন্মস্থান</div>
-        <div class="form-cell full"></div>
+    <!-- ৪. সদস্যপদ তথ্য -->
+    <div class="section-title">সদস্যপদ তথ্য</div>
+    <div class="data-grid">
+        <div class="data-item">
+            <span class="data-label">গ্রুপ</span>
+            <span class="data-value">দুর্গা প্রসাদ - পশ্চিম পাড়া</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">গ্রুপ কোড</span>
+            <span class="data-value">G-0006</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">যোগদানের তারিখ</span>
+            <span class="data-value">০১ আগস্ট ২০২৬</span>
+        </div>
+    </div>
 
-        <!-- Row 5 -->
-        <div class="form-cell label">জাতীয় পরিচয়পত্র (এনআইডি) নম্বর</div>
-        <div class="form-cell full"></div>
-
-        <!-- Row 6 -->
-        <div class="form-cell label">শিক্ষাগত যোগ্যতা</div>
-        <div class="form-cell full"></div>
-
-        <!-- Row 7 -->
-        <div class="form-cell label">বর্তমান ঠিকানা</div>
-        <div class="form-cell full tall"></div>
-
-        <!-- Row 8 -->
-        <div class="form-cell label">মোবাইল নম্বর</div>
-        <div class="form-cell"></div>
-        <div class="form-cell label">ইমেইল</div>
-        <div class="form-cell"></div>
+    <!-- ৫. ডকুমেন্টস -->
+    <div class="section-title">ডকুমেন্টস</div>
+    <div class="doc-grid">
+        <div class="doc-item">
+            <div class="doc-label">সদস্যের ছবি</div>
+            <div class="doc-placeholder">কোনো ডকুমেন্ট আপলোড করা হয়নি</div>
+        </div>
+        <div class="doc-item">
+            <div class="doc-label">স্বাক্ষর (ঐচ্ছিক)</div>
+            <div class="doc-placeholder">কোনো ডকুমেন্ট আপলোড করা হয়নি</div>
+        </div>
+        <div class="doc-item">
+            <div class="doc-label">জাতীয় পরিচয়পত্র (সামনের অংশ)</div>
+            <div class="doc-placeholder">কোনো ডকুমেন্ট আপলোড করা হয়নি</div>
+        </div>
+        <div class="doc-item">
+            <div class="doc-label">জাতীয় পরিচয়পত্র (পেছনের অংশ)</div>
+            <div class="doc-placeholder">কোনো ডকুমেন্ট আপলোড করা হয়নি</div>
+        </div>
     </div>
 
     <div class="footer">
-        এটি একটি কম্পিউটার জেনারেটেড সদস্য নিবন্ধন ফর্ম। পরবর্তী ধাপের নির্দেশনা অনুযায়ী এটি পূরণ করতে হবে।
+        এটি একটি কম্পিউটার জেনারেটেড সদস্য প্রোফাইল ও নিবন্ধন ফর্ম।
     </div>
 
 </div>
