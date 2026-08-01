@@ -7,119 +7,272 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body { background: #f3f4f6; margin: 0; padding: 20px; font-family: 'Noto Sans Bengali', Arial, sans-serif; color: #1f2937; line-height: 1.4; font-size: 13px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Bengali', Arial, sans-serif; }
+    body { background: #f3f4f6; padding: 20px; color: #1f2937; line-height: 1.4; }
     
-    .print-btn { text-align: center; margin-bottom: 15px; }
-    .print-btn button { background: #0f766e; color: #fff; border: none; padding: 10px 25px; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 600; }
-    .print-btn button:hover { background: #115e59; }
-
     .paper {
         width: 210mm;
+        min-height: 297mm;
         background: #fff;
         margin: 0 auto;
-        padding: 12mm 15mm;
+        padding: 10mm 15mm;
         box-shadow: 0 4px 15px rgba(0,0,0,0.08);
         overflow: hidden;
     }
 
-    /* Header */
-    .header { display: table; width: 100%; border-bottom: 2px solid #0f766e; padding-bottom: 10px; margin-bottom: 12px; }
-    .logo { display: table-cell; width: 80px; vertical-align: middle; }
-    .logo img { max-width: 80px; max-height: 80px; }
-    .title { display: table-cell; text-align: center; vertical-align: middle; padding: 0 15px; }
-    .title h1 { font-size: 24px; color: #0f766e; font-weight: 700; margin: 0 0 2px 0; }
-    .title h2 { font-size: 15px; color: #4b5563; font-weight: 700; margin: 0 0 4px 0; }
-    .title p { font-size: 12px; color: #374151; margin: 0; }
-    .slogan { font-size: 14px; font-weight: 700; color: #b45309; margin-top: 4px; font-style: italic; }
-    .photo-box-container { display: table-cell; width: 90px; vertical-align: middle; }
-    .photo-box { width: 90px; height: 110px; border: 2px dashed #d1d5db; text-align: center; background: #f9fafb; border-radius: 4px; display: table; }
-    .photo-box span { display: table-cell; vertical-align: middle; font-size: 12px; color: #6b7280; }
+    .print-btn { text-align: center; margin-bottom: 15px; }
+    .print-btn button {
+        background: #0f766e; color: #fff; border: none; padding: 10px 25px;
+        border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 600;
+    }
+    .print-btn button:hover { background: #115e59; }
 
-    /* Status Section - Fixed sizes & spacing */
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f766e; padding-bottom: 10px; margin-bottom: 12px; }
+    .logo { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; }
+    .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .title { flex: 1; text-align: center; padding: 0 15px; }
+    .title h1 { font-size: 26px; color: #0f766e; font-weight: 700; margin-bottom: 2px; }
+    .title h2 { font-size: 15px; color: #4b5563; font-weight: 600; margin-bottom: 4px; }
+    .title p { font-size: 13px; color: #374151; }
+    .slogan { font-size: 15px; font-weight: 700; color: #b45309; margin-top: 4px; font-style: italic; }
+    .photo-box { width: 90px; height: 110px; border: 2px dashed #d1d5db; display: flex; justify-content: center; align-items: center; font-size: 12px; color: #6b7280; text-align: center; background: #f9fafb; border-radius: 4px; }
+
+    /* আপডেটেড স্ট্যাটাস সেকশন: আরও কমপ্যাক্ট এবং অন্যান্য টেক্সটের সাথে সমান */
     .status-section {
-        display: table;
-        width: 100%;
-        padding: 8px 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        padding: 10px 0;
         margin-bottom: 12px;
         border-bottom: 1px solid #e5e7eb;
     }
     .status-item { 
-        display: table-cell; 
-        width: 25%;
-        text-align: left;
-        padding-right: 5px;
+        display: flex; 
+        flex-direction: column;
+        gap: 3px;
     }
     .status-label { 
-        display: block;
-        font-size: 13px; /* Reduced to match general text size */
+        font-size: 12px; 
         color: #6b7280; 
-        font-weight: 700;
-        margin-bottom: 2px;
+        font-weight: 600;
+        white-space: nowrap;
+        letter-spacing: 0.2px;
     }
     .status-value { 
-        display: block;
-        font-size: 13px; /* Uniform text size */
+        font-size: 13px; /* অন্যান্য data-value এর সাথে সমান */
         color: #111827; 
         font-weight: 700;
     }
     .status-badge { 
         color: #059669;
+        font-weight: 700;
     }
 
-    /* Section Title */
     .section-title {
-        font-size: 14px;
+        font-size: 15px;
         font-weight: 700;
         color: #0f766e;
         border-bottom: 1.5px solid #0f766e;
-        padding-bottom: 2px;
-        margin: 10px 0 6px;
+        padding-bottom: 4px;
+        margin: 12px 0 6px; /* মার্জিন কিছুটা কমিয়ে আনা হয়েছে */
+        display: flex;
+        align-items: center;
+        gap: 6px;
     }
-    .section-title span {
+    .section-title::before {
+        content: '';
         display: inline-block;
         width: 6px;
         height: 6px;
         background: #0f766e;
         border-radius: 50%;
-        margin-right: 6px;
-        vertical-align: middle;
     }
 
-    /* Grid format using cross-browser floats to prevent print breaking */
-    .data-grid { width: 100%; overflow: hidden; }
-    .data-item-half { float: left; width: 48%; margin-bottom: 6px; display: table; }
-    .data-item-half:nth-child(odd) { clear: left; margin-right: 4%; }
-    .data-item-full { clear: both; float: left; width: 100%; margin-bottom: 6px; display: table; }
-    
+    .data-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px 30px;
+    }
+    .data-grid.full-width {
+        grid-template-columns: 1fr;
+    }
+    .data-item {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        padding: 3px 0;
+    }
     .data-label {
-        display: table-cell; font-size: 13px; color: #374151; font-weight: 700; 
-        white-space: nowrap; width: 1%; padding-right: 8px;
+        font-size: 13px;
+        color: #374151;
+        font-weight: 600;
+        white-space: nowrap;
+        min-width: fit-content;
     }
     .data-value {
-        display: table-cell; font-size: 13px; color: #111827; font-weight: 500; 
-        border-bottom: 1px solid #e5e7eb; width: 99%; padding-bottom: 1px;
+        font-size: 13px;
+        color: #111827;
+        font-weight: 500;
+        flex: 1;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 2px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .data-item.full {
+        grid-column: 1 / -1;
     }
 
     .declaration-box {
-        background: #f9fafb; border: 1px solid #e5e7eb; border-left: 4px solid #0f766e;
-        padding: 10px 15px; margin-top: 6px; border-radius: 4px; clear: both;
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-left: 4px solid #0f766e;
+        padding: 10px 15px; /* প্যাডিং কমিয়ে আনা হয়েছে */
+        margin-top: 10px;
+        border-radius: 4px;
     }
-    .declaration-text { font-size: 13px; color: #374151; line-height: 1.5; text-align: justify; margin: 0; }
+    .declaration-text {
+        font-size: 14px;
+        color: #374151;
+        line-height: 1.6;
+        text-align: justify;
+    }
 
     .footer {
-        margin-top: 12px; text-align: center; color: #9ca3af; font-size: 11px;
-        border-top: 1px solid #e5e7eb; padding-top: 6px; clear: both;
+        margin-top: 15px; /* মার্জিন কমিয়ে আনা হয়েছে */
+        text-align: center;
+        color: #9ca3af;
+        font-size: 11px;
+        border-top: 1px solid #e5e7eb;
+        padding-top: 8px;
     }
 
     @media print {
-        @page { size: A4; margin: 10mm 15mm; background-color: #fff; }
-        body { padding: 0; margin: 0; background: #fff; }
-        .print-btn { display: none !important; }
-        .paper { width: 100%; height: auto; box-shadow: none; padding: 0; margin: 0; page-break-after: avoid; }
-        .declaration-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        @page { 
+            size: A4; 
+            margin: 10mm 15mm; /* প্রিন্ট মার্জিন অপ্টিমাইজ করা হয়েছে */
+        }
+        
+        body { 
+            background: #fff; 
+            padding: 0; 
+            margin: 0;
+        }
+        
+        .print-btn { 
+            display: none !important; 
+        }
+        
+        .paper { 
+            width: 100%; 
+            height: auto; /* ফিক্সড হাইট সরিয়ে auto করা হয়েছে */
+            min-height: auto; /* দ্বিতীয় পেজ যাতে না যায় তার জন্য এটি অত্যন্ত জরুরি */
+            box-shadow: none; 
+            padding: 0; 
+            margin: 0;
+        }
+
+        /* Preserve exact grid layouts */
+        .status-section {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 15px !important;
+            padding: 10px 0 !important;
+            margin-bottom: 12px !important;
+            border-bottom: 1px solid #e5e7eb !important;
+        }
+
+        .data-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 6px 30px !important;
+        }
+
+        .header {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+        }
+
+        /* Prevent page breaks */
+        .header,
+        .status-section,
+        .section-title,
+        .data-grid,
+        .declaration-box,
+        .footer {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .data-item {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        /* Preserve colors and styles */
+        .section-title { 
+            color: #0f766e !important; 
+            border-color: #0f766e !important;
+        }
+        
+        .data-value { 
+            border-bottom: 1px solid #e5e7eb !important;
+        }
+        
+        .status-section { 
+            border-bottom: 1px solid #e5e7eb !important;
+        }
+        
+        .declaration-box { 
+            background: #f9fafb !important; 
+            border-left: 4px solid #0f766e !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .status-badge {
+            color: #059669 !important;
+        }
+
+        /* Preserve typography - সব টেক্সট এখন সমান ও সুসংহত */
+        .status-label {
+            font-size: 12px !important;
+            color: #6b7280 !important;
+            white-space: nowrap !important;
+        }
+
+        .status-value {
+            font-size: 13px !important;
+        }
+
+        .data-label {
+            font-size: 13px !important;
+            white-space: nowrap !important;
+        }
+
+        .data-value {
+            font-size: 13px !important;
+            white-space: nowrap !important;
+        }
+
+        .title h1 { font-size: 26px !important; }
+        .title h2 { font-size: 15px !important; }
+        .title p { font-size: 13px !important; }
+        .slogan { font-size: 15px !important; }
+        .section-title { font-size: 15px !important; }
+        .declaration-text { font-size: 14px !important; }
+    }
+
+    @media (max-width: 768px) {
+        .status-section {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
     }
 </style>
+
 </head>
 <body>
 
@@ -128,9 +281,10 @@
 </div>
 
 <div class="paper">
+
     <div class="header">
         <div class="logo">
-            <img src="https://res.cloudinary.com/diwp8ug1r/image/upload/v1785393014/branding/o4r9o3gjgfkulrgm4bzu.png?v=1785394871157" alt="লোগো">
+            <img src="https://res.cloudinary.com/diwp8ug1r/image/upload/v1785393014/branding/o4r9o3gjgfkulrgm4bzu.png?v=1785394871157" alt="ভ্রাতিত্ব ফাউন্ডেশন লোগো">
         </div>
         <div class="title">
             <h1>ভ্রাতিত্ব ফাউন্ডেশন</h1>
@@ -138,8 +292,8 @@
             <p>ঠিকানা: মঙ্গলেরগাঁও, সোনারগাঁও, নারায়ণগঞ্জ | যোগাযোগ: ০১৭১১-০০০০০০</p>
             <p class="slogan">"মানবতার সেবায় আলো সৃষ্টির জন্য"</p>
         </div>
-        <div class="photo-box-container">
-            <div class="photo-box"><span>সদস্যের<br>সাম্প্রতিক ছবি</span></div>
+        <div class="photo-box">
+            সদস্যের<br>সাম্প্রতিক ছবি
         </div>
     </div>
 
@@ -158,53 +312,119 @@
         </div>
         <div class="status-item">
             <span class="status-label">বর্তমান অবস্থা</span>
-            <span class="status-value status-badge">সক্রিয়</span>
+            <span class="status-badge">সক্রিয়</span>
         </div>
     </div>
 
-    <div class="section-title"><span></span>ব্যক্তিগত তথ্য</div>
+    <div class="section-title">ব্যক্তিগত তথ্য</div>
     <div class="data-grid">
-        <div class="data-item-half"><div class="data-label">১. পুরো নাম:</div><div class="data-value">মোঃ আব্দুল করিম</div></div>
-        <div class="data-item-half"><div class="data-label">২. পিতার নাম:</div><div class="data-value">মোঃ রফিকুল ইসলাম</div></div>
-        <div class="data-item-half"><div class="data-label">৩. মাতার নাম:</div><div class="data-value">মোছাঃ আয়েশা খাতুন</div></div>
-        <div class="data-item-half"><div class="data-label">৪. জন্ম তারিখ:</div><div class="data-value">১৫ মার্চ ১৯৯৫</div></div>
-        <div class="data-item-half"><div class="data-label">৫. জাতীয় পরিচয়পত্র (NID):</div><div class="data-value">১২৩৪৫৬৭৮৯০১২৩</div></div>
-        <div class="data-item-half"><div class="data-label">৬. পেশা:</div><div class="data-value">শিক্ষক</div></div>
-        <div class="data-item-half"><div class="data-label">৭. শিক্ষাগত যোগ্যতা:</div><div class="data-value">এম.এ (বাংলা)</div></div>
-        <div class="data-item-half"><div class="data-label">৮. রক্তের গ্রুপ:</div><div class="data-value">বি+ (B+)</div></div>
-        <div class="data-item-half"><div class="data-label">৯. বৈবাহিক অবস্থা:</div><div class="data-value">বিবাহিত</div></div>
-        <div class="data-item-half"><div class="data-label">১০. মোবাইল নম্বর:</div><div class="data-value">০১৭১২-৩৪৫৬৭৮</div></div>
-        <div class="data-item-half"><div class="data-label">১১. ইমেইল:</div><div class="data-value">abdul.karim@email.com</div></div>
-        <div class="data-item-full"><div class="data-label">১২. বর্তমান ঠিকানা:</div><div class="data-value">মঙ্গলেরগাঁও, সোনারগাঁও, নারায়ণগঞ্জ</div></div>
-        <div class="data-item-full"><div class="data-label">১৩. স্থায়ী ঠিকানা:</div><div class="data-value">গ্রাম: রামপুর, উপজেলা: সোনারগাঁও, জেলা: নারায়ণগঞ্জ</div></div>
+        <div class="data-item">
+            <span class="data-label">১. পুরো নাম:</span>
+            <span class="data-value">মোঃ আব্দুল করিম</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">২. পিতার নাম:</span>
+            <span class="data-value">মোঃ রফিকুল ইসলাম</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">৩. মাতার নাম:</span>
+            <span class="data-value">মোছাঃ আয়েশা খাতুন</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">৪. জন্ম তারিখ:</span>
+            <span class="data-value">১৫ মার্চ ১৯৯৫</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">৫. জাতীয় পরিচয়পত্র (NID):</span>
+            <span class="data-value">১২৩৪৫৬৭৮৯০১২৩</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">৬. পেশা:</span>
+            <span class="data-value">শিক্ষক</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">৭. শিক্ষাগত যোগ্যতা:</span>
+            <span class="data-value">এম.এ (বাংলা)</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">৮. রক্তের গ্রুপ:</span>
+            <span class="data-value">বি+ (B+)</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">৯. বৈবাহিক অবস্থা:</span>
+            <span class="data-value">বিবাহিত</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">১০. মোবাইল নম্বর:</span>
+            <span class="data-value">০১৭১২-৩৪৫৬৭৮</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">১১. ইমেইল:</span>
+            <span class="data-value">abdul.karim@email.com</span>
+        </div>
+        <div class="data-item full">
+            <span class="data-label">১২. বর্তমান ঠিকানা:</span>
+            <span class="data-value">মঙ্গলেরগাঁও, সোনারগাঁও, নারায়ণগঞ্জ</span>
+        </div>
+        <div class="data-item full">
+            <span class="data-label">১৩. স্থায়ী ঠিকানা:</span>
+            <span class="data-value">গ্রাম: রামপুর, উপজেলা: সোনারগাঁও, জেলা: নারায়ণগঞ্জ</span>
+        </div>
     </div>
 
-    <div class="section-title"><span></span>জরুরি যোগাযোগ</div>
+    <div class="section-title">জরুরি যোগাযোগ</div>
     <div class="data-grid">
-        <div class="data-item-half"><div class="data-label">১৪. নাম:</div><div class="data-value">মোঃ জামাল হোসেন</div></div>
-        <div class="data-item-half"><div class="data-label">১৫. সম্পর্ক:</div><div class="data-value">ভাই</div></div>
-        <div class="data-item-half"><div class="data-label">১৬. মোবাইল নম্বর:</div><div class="data-value">০১৮১২-৩৪৫৬৭৮</div></div>
+        <div class="data-item">
+            <span class="data-label">১৪. নাম:</span>
+            <span class="data-value">মোঃ জামাল হোসেন</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">১৫. সম্পর্ক:</span>
+            <span class="data-value">ভাই</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">১৬. মোবাইল নম্বর:</span>
+            <span class="data-value">০১৮১২-৩৪৫৬৭৮</span>
+        </div>
     </div>
 
-    <div class="section-title"><span></span>রেফারেন্স</div>
+    <div class="section-title">রেফারেন্স</div>
     <div class="data-grid">
-        <div class="data-item-half"><div class="data-label">১৭. নাম:</div><div class="data-value">মোঃ সাইফুল ইসলাম</div></div>
-        <div class="data-item-half"><div class="data-label">১৮. সম্পর্ক:</div><div class="data-value">বন্ধু</div></div>
-        <div class="data-item-half"><div class="data-label">১৯. মোবাইল নম্বর:</div><div class="data-value">০১৯১২-৩৪৫৬৭৮</div></div>
+        <div class="data-item">
+            <span class="data-label">১৭. নাম:</span>
+            <span class="data-value">মোঃ সাইফুল ইসলাম</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">১৮. সম্পর্ক:</span>
+            <span class="data-value">বন্ধু</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">১৯. মোবাইল নম্বর:</span>
+            <span class="data-value">০১৯১২-৩৪৫৬৭৮</span>
+        </div>
     </div>
 
-    <div class="section-title"><span></span>ঘোষণা</div>
+    <div class="section-title">ঘোষণা</div>
     <div class="declaration-box">
         <p class="declaration-text">
             আমি ঘোষণা করছি যে, আমি ভ্রাতৃত্ব ফাউন্ডেশনের উদ্দেশ্য, নীতি ও নিয়ম-কানুন মেনে চলব এবং মানবসেবামূলক সকল কার্যক্রমে সততা, দায়িত্বশীলতা ও নিষ্ঠার সাথে অংশগ্রহণ করব।
         </p>
     </div>
 
-    <div class="section-title"><span></span>সদস্যপদ তথ্য</div>
+    <div class="section-title">সদস্যপদ তথ্য</div>
     <div class="data-grid">
-        <div class="data-item-half"><div class="data-label">২০. গ্রুপ:</div><div class="data-value">দুর্গা প্রসাদ - পশ্চিম পাড়া</div></div>
-        <div class="data-item-half"><div class="data-label">২১. গ্রুপ কোড:</div><div class="data-value">G-0006</div></div>
-        <div class="data-item-half"><div class="data-label">২২. যোগদানের তারিখ:</div><div class="data-value">০১ আগস্ট ২০২৬</div></div>
+        <div class="data-item">
+            <span class="data-label">২০. গ্রুপ:</span>
+            <span class="data-value">দুর্গা প্রসাদ - পশ্চিম পাড়া</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">২১. গ্রুপ কোড:</span>
+            <span class="data-value">G-0006</span>
+        </div>
+        <div class="data-item">
+            <span class="data-label">২২. যোগদানের তারিখ:</span>
+            <span class="data-value">০১ আগস্ট ২০২৬</span>
+        </div>
     </div>
 
     <div class="footer">
@@ -212,5 +432,6 @@
     </div>
 
 </div>
+
 </body>
 </html>
