@@ -1,159 +1,238 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Foundation Member Information Form</title>
+<title>সদস্য নিবন্ধন ফর্ম</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,Helvetica,sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans Bengali', Arial, sans-serif;
 }
 
-body{
-    background:#f3f4f6;
-    padding:30px;
+body {
+    background: #f3f4f6;
+    padding: 30px;
+    color: #333;
+    line-height: 1.6;
 }
 
-.container{
-    max-width:900px;
-    margin:auto;
+.container {
+    max-width: 900px;
+    margin: auto;
 }
 
-.print-btn{
-    display:flex;
-    justify-content:flex-end;
-    margin-bottom:15px;
+.print-btn {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
 }
 
-button{
-    background:#0f766e;
-    color:#fff;
-    border:none;
-    padding:12px 25px;
-    border-radius:6px;
-    cursor:pointer;
-    font-size:15px;
+button {
+    background: #0f766e;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.3s;
 }
 
-button:hover{
-    background:#115e59;
+button:hover {
+    background: #115e59;
 }
 
-.paper{
-    background:#fff;
-    border:1px solid #ccc;
-    padding:30px;
+.paper {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
 
-.header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    border-bottom:2px solid #222;
-    padding-bottom:15px;
-    margin-bottom:25px;
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #0f766e;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
 }
 
-.logo{
-    width:90px;
-    height:90px;
-    border:2px solid #999;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:12px;
+.logo {
+    width: 100px;
+    height: 100px;
+    border: 2px dashed #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #666;
+    border-radius: 8px;
 }
 
-.title{
-    flex:1;
-    text-align:center;
+.title {
+    flex: 1;
+    text-align: center;
+    padding: 0 20px;
 }
 
-.title h1{
-    font-size:28px;
+.title h1 {
+    font-size: 32px;
+    color: #0f766e;
+    margin-bottom: 5px;
 }
 
-.title p{
-    margin-top:5px;
-    color:#555;
+.title h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
 }
 
-.photo{
-    width:120px;
-    height:140px;
-    border:2px solid #999;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:12px;
+.title p {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 4px;
 }
 
-.section-title{
-    background:#0f766e;
-    color:#fff;
-    padding:8px 12px;
-    margin:20px 0 10px;
-    font-size:17px;
+.slogan {
+    font-size: 18px;
+    font-weight: 700;
+    color: #b45309;
+    margin-top: 8px;
+    font-style: italic;
 }
 
-table{
-    width:100%;
-    border-collapse:collapse;
+.photo {
+    width: 120px;
+    height: 140px;
+    border: 2px dashed #999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    color: #666;
+    border-radius: 4px;
 }
 
-td{
-    border:1px solid #999;
-    padding:10px;
-    vertical-align:top;
+.form-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 25px;
+    padding: 10px 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
 }
 
-.label{
-    width:28%;
-    background:#f7f7f7;
-    font-weight:bold;
+.meta-left, .meta-right {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    width: 30%;
 }
 
-.signature{
-    margin-top:60px;
-    display:flex;
-    justify-content:space-between;
+.meta-left { text-align: left; }
+.meta-right { text-align: right; }
+
+.meta-center {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f766e;
+    text-align: center;
+    width: 40%;
+    text-decoration: underline;
+    text-underline-offset: 6px;
 }
 
-.sign{
-    width:250px;
-    text-align:center;
+.section-title {
+    background: #0f766e;
+    color: #fff;
+    padding: 10px 15px;
+    margin: 25px 0 10px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 4px;
 }
 
-.sign hr{
-    margin-bottom:8px;
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
 }
 
-.footer{
-    margin-top:40px;
-    text-align:center;
-    color:#666;
-    font-size:13px;
+td {
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    vertical-align: middle;
+    font-size: 15px;
 }
 
-@media print{
-
-body{
-    background:#fff;
-    padding:0;
+.label {
+    width: 28%;
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #334155;
 }
 
-.print-btn{
-    display:none;
+.signature {
+    margin-top: 70px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
 }
 
-.paper{
-    border:none;
+.sign {
+    width: 250px;
+    text-align: center;
 }
 
+.sign hr {
+    margin-bottom: 8px;
+    border: 0;
+    border-top: 1px solid #333;
+}
+
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 15px;
+}
+
+@media print {
+    body {
+        background: #fff;
+        padding: 0;
+    }
+    .print-btn {
+        display: none;
+    }
+    .paper {
+        border: none;
+        box-shadow: none;
+        padding: 20px;
+    }
+    .section-title {
+        background: #e2e8f0 !important;
+        color: #0f766e !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .label {
+        background: #f8fafc !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
 }
 </style>
 
@@ -163,193 +242,153 @@ body{
 <div class="container">
 
 <div class="print-btn">
-<button onclick="window.print()">🖨 Print Form</button>
+<button onclick="window.print()">🖨 ফর্ম প্রিন্ট করুন</button>
 </div>
 
 <div class="paper">
 
 <div class="header">
+    <div class="logo">
+        ফাউন্ডেশন<br>লোগো
+    </div>
 
-<div class="logo">
-LOGO
+    <div class="title">
+        <h1>প্রতীত্ব ফাউন্ডেশন</h1>
+        <h2>Pratitwa Foundation</h2>
+        <p>ঠিকানা: মঙ্গলগড় সোন, যোগাযোগ: ০১৭১১-০০০০০০</p>
+        <p class="slogan">"মানবতার সেবায় আলো সৃষ্টির জন্য"</p>
+    </div>
+
+    <div class="photo">
+        সদস্যের<br>ছবি
+    </div>
 </div>
 
-<div class="title">
-<h1>Foundation Name</h1>
-<p>Member Information Form</p>
-<p>Member Registration Details</p>
+<div class="form-meta">
+    <div class="meta-left">সদস্য নং: _______________</div>
+    <div class="meta-center">সদস্য নিবন্ধন ফর্ম</div>
+    <div class="meta-right">তারিখ: _______________</div>
 </div>
 
-<div class="photo">
-Photo
-</div>
-
-</div>
-
-<div class="section-title">
-Basic Information
-</div>
-
+<div class="section-title">প্রাথমিক তথ্য</div>
 <table>
-
-<tr>
-<td class="label">Member ID</td>
-<td>BF-00001</td>
-<td class="label">Membership Type</td>
-<td>General Member</td>
-</tr>
-
-<tr>
-<td class="label">Full Name</td>
-<td colspan="3">Md. Example Name</td>
-</tr>
-
-<tr>
-<td class="label">Father's Name</td>
-<td>Example Father</td>
-<td class="label">Mother's Name</td>
-<td>Example Mother</td>
-</tr>
-
-<tr>
-<td class="label">Date of Birth</td>
-<td>01 January 2000</td>
-<td class="label">Gender</td>
-<td>Male</td>
-</tr>
-
-<tr>
-<td class="label">Blood Group</td>
-<td>O+</td>
-<td class="label">Marital Status</td>
-<td>Single</td>
-</tr>
-
-<tr>
-<td class="label">National ID</td>
-<td>1234567890123</td>
-<td class="label">Birth Certificate</td>
-<td>987654321</td>
-</tr>
-
+    <tr>
+        <td class="label">সদস্য নং</td>
+        <td>বিএফ-০০০০১</td>
+        <td class="label">সদস্যপদের ধরন</td>
+        <td>সাধারণ সদস্য</td>
+    </tr>
+    <tr>
+        <td class="label">পূর্ণ নাম</td>
+        <td colspan="3">মোঃ উদাহরণ নাম</td>
+    </tr>
+    <tr>
+        <td class="label">পিতার নাম</td>
+        <td>উদাহরণ পিতা</td>
+        <td class="label">মাতার নাম</td>
+        <td>উদাহরণ মাতা</td>
+    </tr>
+    <tr>
+        <td class="label">জন্ম তারিখ</td>
+        <td>০১ জানুয়ারি ২০০০</td>
+        <td class="label">লিঙ্গ</td>
+        <td>পুরুষ</td>
+    </tr>
+    <tr>
+        <td class="label">রক্তের গ্রুপ</td>
+        <td>ও+ (O+)</td>
+        <td class="label">বৈবাহিক অবস্থা</td>
+        <td>অবিবাহিত</td>
+    </tr>
+    <tr>
+        <td class="label">জাতীয় পরিচয়পত্র (এনআইডি) নং</td>
+        <td>১২৩৪৫৬৭৮৯০১২৩</td>
+        <td class="label">জন্ম নিবন্ধন নং</td>
+        <td>৯৮৭৬৫৪৩২১</td>
+    </tr>
 </table>
 
-<div class="section-title">
-Contact Information
-</div>
-
+<div class="section-title">যোগাযোগের তথ্য</div>
 <table>
-
-<tr>
-<td class="label">Mobile Number</td>
-<td>01XXXXXXXXX</td>
-<td class="label">Email</td>
-<td>example@email.com</td>
-</tr>
-
-<tr>
-<td class="label">Present Address</td>
-<td colspan="3">
-Village, Union, Upazila, District
-</td>
-</tr>
-
-<tr>
-<td class="label">Permanent Address</td>
-<td colspan="3">
-Village, Union, Upazila, District
-</td>
-</tr>
-
+    <tr>
+        <td class="label">মোবাইল নম্বর</td>
+        <td>০১৭১১-০০০০০০</td>
+        <td class="label">ইমেইল</td>
+        <td>example@email.com</td>
+    </tr>
+    <tr>
+        <td class="label">বর্তমান ঠিকানা</td>
+        <td colspan="3">গ্রাম, ইউনিয়ন, উপজেলা, জেলা</td>
+    </tr>
+    <tr>
+        <td class="label">স্থায়ী ঠিকানা</td>
+        <td colspan="3">গ্রাম, ইউনিয়ন, উপজেলা, জেলা</td>
+    </tr>
 </table>
 
-<div class="section-title">
-Professional Information
-</div>
-
+<div class="section-title">পেশাগত তথ্য</div>
 <table>
-
-<tr>
-<td class="label">Occupation</td>
-<td>Software Engineer</td>
-<td class="label">Organization</td>
-<td>ABC Company</td>
-</tr>
-
-<tr>
-<td class="label">Educational Qualification</td>
-<td colspan="3">Bachelor Degree</td>
-</tr>
-
+    <tr>
+        <td class="label">পেশা</td>
+        <td>সফটওয়্যার প্রকৌশলী</td>
+        <td class="label">প্রতিষ্ঠান</td>
+        <td>এবিসি কোম্পানি</td>
+    </tr>
+    <tr>
+        <td class="label">শিক্ষাগত যোগ্যতা</td>
+        <td colspan="3">স্নাতক (সম্মান)</td>
+    </tr>
 </table>
 
-<div class="section-title">
-Emergency Contact
-</div>
-
+<div class="section-title">জরুরি যোগাযোগ</div>
 <table>
-
-<tr>
-<td class="label">Name</td>
-<td>Example Person</td>
-<td class="label">Relation</td>
-<td>Brother</td>
-</tr>
-
-<tr>
-<td class="label">Phone</td>
-<td>01XXXXXXXXX</td>
-<td class="label">Address</td>
-<td>Village, District</td>
-</tr>
-
+    <tr>
+        <td class="label">নাম</td>
+        <td>উদাহরণ ব্যক্তি</td>
+        <td class="label">সম্পর্ক</td>
+        <td>ভাই</td>
+    </tr>
+    <tr>
+        <td class="label">ফোন নম্বর</td>
+        <td>০১৭১১-০০০০০০</td>
+        <td class="label">ঠিকানা</td>
+        <td>গ্রাম, জেলা</td>
+    </tr>
 </table>
 
-<div class="section-title">
-Membership Information
-</div>
-
+<div class="section-title">সদস্যপদ সংক্রান্ত তথ্য</div>
 <table>
-
-<tr>
-<td class="label">Joining Date</td>
-<td>01 January 2026</td>
-<td class="label">Status</td>
-<td>Active</td>
-</tr>
-
-<tr>
-<td class="label">Reference By</td>
-<td>Member Name</td>
-<td class="label">Approved By</td>
-<td>Foundation Authority</td>
-</tr>
-
-<tr>
-<td class="label">Remarks</td>
-<td colspan="3">
-No remarks.
-</td>
-</tr>
-
+    <tr>
+        <td class="label">যোগদানের তারিখ</td>
+        <td>০১ জানুয়ারি ২০২৬</td>
+        <td class="label">বর্তমান অবস্থা</td>
+        <td>সক্রিয়</td>
+    </tr>
+    <tr>
+        <td class="label">সুপারিশকারী</td>
+        <td>সদস্যের নাম</td>
+        <td class="label">অনুমোদনকারী</td>
+        <td>ফাউন্ডেশন কর্তৃপক্ষ</td>
+    </tr>
+    <tr>
+        <td class="label">মন্তব্য</td>
+        <td colspan="3">কোনো মন্তব্য নেই।</td>
+    </tr>
 </table>
 
 <div class="signature">
-
-<div class="sign">
-<hr>
-Member Signature
-</div>
-
-<div class="sign">
-<hr>
-Authorized Signature
-</div>
-
+    <div class="sign">
+        <hr>
+        সদস্যের স্বাক্ষর
+    </div>
+    <div class="sign">
+        <hr>
+        অনুমোদনকারী কর্তৃপক্ষের স্বাক্ষর
+    </div>
 </div>
 
 <div class="footer">
-This is a computer-generated member information form.
+    এটি একটি কম্পিউটার জেনারেটেড সদস্য তথ্য ফর্ম।
 </div>
 
 </div>
@@ -357,4 +396,4 @@ This is a computer-generated member information form.
 </div>
 
 </body>
-  </html>
+</html>
