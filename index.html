@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundation Member Information Form</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#f3f4f6;
+    padding:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.print-btn{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:15px;
+}
+
+button{
+    background:#0f766e;
+    color:#fff;
+    border:none;
+    padding:12px 25px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+button:hover{
+    background:#115e59;
+}
+
+.paper{
+    background:#fff;
+    border:1px solid #ccc;
+    padding:30px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid #222;
+    padding-bottom:15px;
+    margin-bottom:25px;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    border:2px solid #999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+}
+
+.title{
+    flex:1;
+    text-align:center;
+}
+
+.title h1{
+    font-size:28px;
+}
+
+.title p{
+    margin-top:5px;
+    color:#555;
+}
+
+.photo{
+    width:120px;
+    height:140px;
+    border:2px solid #999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:12px;
+}
+
+.section-title{
+    background:#0f766e;
+    color:#fff;
+    padding:8px 12px;
+    margin:20px 0 10px;
+    font-size:17px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+td{
+    border:1px solid #999;
+    padding:10px;
+    vertical-align:top;
+}
+
+.label{
+    width:28%;
+    background:#f7f7f7;
+    font-weight:bold;
+}
+
+.signature{
+    margin-top:60px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.sign{
+    width:250px;
+    text-align:center;
+}
+
+.sign hr{
+    margin-bottom:8px;
+}
+
+.footer{
+    margin-top:40px;
+    text-align:center;
+    color:#666;
+    font-size:13px;
+}
+
+@media print{
+
+body{
+    background:#fff;
+    padding:0;
+}
+
+.print-btn{
+    display:none;
+}
+
+.paper{
+    border:none;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="print-btn">
+<button onclick="window.print()">🖨 Print Form</button>
+</div>
+
+<div class="paper">
+
+<div class="header">
+
+<div class="logo">
+LOGO
+</div>
+
+<div class="title">
+<h1>Foundation Name</h1>
+<p>Member Information Form</p>
+<p>Member Registration Details</p>
+</div>
+
+<div class="photo">
+Photo
+</div>
+
+</div>
+
+<div class="section-title">
+Basic Information
+</div>
+
+<table>
+
+<tr>
+<td class="label">Member ID</td>
+<td>BF-00001</td>
+<td class="label">Membership Type</td>
+<td>General Member</td>
+</tr>
+
+<tr>
+<td class="label">Full Name</td>
+<td colspan="3">Md. Example Name</td>
+</tr>
+
+<tr>
+<td class="label">Father's Name</td>
+<td>Example Father</td>
+<td class="label">Mother's Name</td>
+<td>Example Mother</td>
+</tr>
+
+<tr>
+<td class="label">Date of Birth</td>
+<td>01 January 2000</td>
+<td class="label">Gender</td>
+<td>Male</td>
+</tr>
+
+<tr>
+<td class="label">Blood Group</td>
+<td>O+</td>
+<td class="label">Marital Status</td>
+<td>Single</td>
+</tr>
+
+<tr>
+<td class="label">National ID</td>
+<td>1234567890123</td>
+<td class="label">Birth Certificate</td>
+<td>987654321</td>
+</tr>
+
+</table>
+
+<div class="section-title">
+Contact Information
+</div>
+
+<table>
+
+<tr>
+<td class="label">Mobile Number</td>
+<td>01XXXXXXXXX</td>
+<td class="label">Email</td>
+<td>example@email.com</td>
+</tr>
+
+<tr>
+<td class="label">Present Address</td>
+<td colspan="3">
+Village, Union, Upazila, District
+</td>
+</tr>
+
+<tr>
+<td class="label">Permanent Address</td>
+<td colspan="3">
+Village, Union, Upazila, District
+</td>
+</tr>
+
+</table>
+
+<div class="section-title">
+Professional Information
+</div>
+
+<table>
+
+<tr>
+<td class="label">Occupation</td>
+<td>Software Engineer</td>
+<td class="label">Organization</td>
+<td>ABC Company</td>
+</tr>
+
+<tr>
+<td class="label">Educational Qualification</td>
+<td colspan="3">Bachelor Degree</td>
+</tr>
+
+</table>
+
+<div class="section-title">
+Emergency Contact
+</div>
+
+<table>
+
+<tr>
+<td class="label">Name</td>
+<td>Example Person</td>
+<td class="label">Relation</td>
+<td>Brother</td>
+</tr>
+
+<tr>
+<td class="label">Phone</td>
+<td>01XXXXXXXXX</td>
+<td class="label">Address</td>
+<td>Village, District</td>
+</tr>
+
+</table>
+
+<div class="section-title">
+Membership Information
+</div>
+
+<table>
+
+<tr>
+<td class="label">Joining Date</td>
+<td>01 January 2026</td>
+<td class="label">Status</td>
+<td>Active</td>
+</tr>
+
+<tr>
+<td class="label">Reference By</td>
+<td>Member Name</td>
+<td class="label">Approved By</td>
+<td>Foundation Authority</td>
+</tr>
+
+<tr>
+<td class="label">Remarks</td>
+<td colspan="3">
+No remarks.
+</td>
+</tr>
+
+</table>
+
+<div class="signature">
+
+<div class="sign">
+<hr>
+Member Signature
+</div>
+
+<div class="sign">
+<hr>
+Authorized Signature
+</div>
+
+</div>
+
+<div class="footer">
+This is a computer-generated member information form.
+</div>
+
+</div>
+
+</div>
+
+</body>
+  </html>
