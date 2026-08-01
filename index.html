@@ -51,11 +51,10 @@
         gap: 4px;
     }
     .status-label { 
-        font-size: 12px; 
-        color: #6b7280; 
-        font-weight: 600; 
-        text-transform: uppercase;
-        letter-spacing: 0.3px;
+        font-size: 13px; 
+        color: #374151; 
+        font-weight: 600;
+        white-space: nowrap;
     }
     .status-value { 
         font-size: 15px; 
@@ -123,6 +122,21 @@
         grid-column: 1 / -1;
     }
 
+    .declaration-box {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-left: 4px solid #0f766e;
+        padding: 15px 20px;
+        margin-top: 10px;
+        border-radius: 4px;
+    }
+    .declaration-text {
+        font-size: 14px;
+        color: #374151;
+        line-height: 1.7;
+        text-align: justify;
+    }
+
     .footer {
         margin-top: 20px;
         text-align: center;
@@ -140,6 +154,7 @@
         .section-title { color: #0f766e !important; border-color: #0f766e !important; }
         .data-value { border-bottom: 1px solid #cbd5e1 !important; }
         .status-section { border-bottom: 1px solid #cbd5e1 !important; }
+        .declaration-box { background: #f9fafb !important; border-left: 4px solid #0f766e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
 
     @media (max-width: 768px) {
@@ -279,6 +294,13 @@
             <span class="data-label">১৯. মোবাইল নম্বর:</span>
             <span class="data-value">-</span>
         </div>
+    </div>
+
+    <div class="section-title">ঘোষণা</div>
+    <div class="declaration-box">
+        <p class="declaration-text">
+            আমি ঘোষণা করছি যে, আমি ভ্রাতৃত্ব ফাউন্ডেশনের উদ্দেশ্য, নীতি ও নিয়ম-কানুন মেনে চলব এবং মানবসেবামূলক সকল কার্যক্রমে সততা, দায়িত্বশীলতা ও নিষ্ঠার সাথে অংশগ্রহণ করব।
+        </p>
     </div>
 
     <div class="section-title">সদস্যপদ তথ্য</div>
